@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transportation Millionaire</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #2c2416 0%, #3d3228 100%);
+            color: #d4af37;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(212, 175, 55, 0.03) 2px, rgba(212, 175, 55, 0.03) 4px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            width: 100%;
+            background: linear-gradient(to bottom, #1a1410 0%, #2c2416 100%);
+            border: 3px solid #d4af37;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.3), inset 0 0 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            margin-bottom: 10px;
+        }
+
+        .header .tagline {
+            font-size: 0.9em;
+            color: #8b7355;
+            font-style: italic;
+        }
+
+        .prize-ladder {
+            position: absolute;
+            right: 20px;
+            top: 80px;
+            font-size: 0.75em;
+            color: #8b7355;
+            width: 160px;
+            text-align: right;
+            pointer-events: none;
+        }
+
+        .prize-item {
+            padding: 4px 0;
+            border-right: 2px solid #8b7355;
+            padding-right: 10px;
+        }
+
+        .prize-item.current {
+            color: #d4af37;
+            border-right-color: #d4af37;
+            font-weight: bold;
+        }
+
+        .game-screen {
+            display: none;
+        }
+
+        .game-screen.active {
+            display: block;
+        }
+
+        .player-select {
+            margin-bottom: 30px;
+        }
+
+        .player-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .player-input input {
+            flex: 1;
+            padding: 12px;
+            background: #3d3228;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            font-family: 'Georgia', serif;
+            font-size: 1em;
+        }
+
+        .player-input input::placeholder {
+            color: #8b7355;
+        }
+
+        .player-input button {
+            padding: 12px 30px;
+            background: #d4af37;
+            border: none;
+            color: #1a1410;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .player-input button:hover {
+            background: #f5c768;
+            transform: scale(1.05);
+        }
+
+        .players-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .player-btn {
+            padding: 15px;
+            background: #3d3228;
+            border: 2px solid #8b7355;
+            color: #d4af37;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+            font-weight: bold;
+        }
+
+        .player-btn:hover {
+            border-color: #d4af37;
+            background: #4a3f32;
+        }
+
+        .player-btn.selected {
+            background: #d4af37;
+            color: #1a1410;
+            border-color: #d4af37;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+        }
+
+        .level {
+            font-size: 0.85em;
+            color: #8b7355;
+            margin-bottom: 10px;
+        }
+
+        .question {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #d4af37;
+        }
+
+        .answers {
+            display: grid;
+            gap: 12px;
+        }
+
+        .answer-btn {
+            padding: 15px;
+            background: #3d3228;
+            border: 2px solid #8b7355;
+            color: #d4af37;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s;
+            font-size: 1em;
+            font-family: 'Georgia', serif;
+        }
+
+        .answer-btn:hover {
+            border-color: #d4af37;
+            background: #4a3f32;
+        }
+
+        .answer-btn.correct {
+            background: #2d5016;
+            border-color: #7cb342;
+            color: #7cb342;
+        }
+
+        .answer-btn.incorrect {
+            background: #5a1a1a;
+            border-color: #d32f2f;
+            color: #d32f2f;
+        }
+
+        .answer-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .result-screen {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .result-title {
+            font-size: 2em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .result-prize {
+            font-size: 1.5em;
+            color: #d4af37;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .millionaire {
+            animation: pulse 0.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #d4af37;
+            pointer-events: none;
+            animation: fall 3s linear;
+            z-index: 1000;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 12px 25px;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-family: 'Georgia', serif;
+        }
+
+        .btn-primary {
+            background: #d4af37;
+            color: #1a1410;
+        }
+
+        .btn-primary:hover {
+            background: #f5c768;
+        }
+
+        .btn-secondary {
+            background: #3d3228;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+        }
+
+        .btn-secondary:hover {
+            background: #4a3f32;
+        }
+
+        .current-player {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            color: #8b7355;
+        }
+
+        .current-player .name {
+            color: #d4af37;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚂 Who Wants to Be a Transportation Millionaire? 🚂</h1>
+            <p class="tagline">An Industrial Revolution Adventure</p>
+        </div>
+
+        <div class="prize-ladder" id="prizeLadder"></div>
+
+        <!-- Player Selection Screen -->
+        <div class="game-screen active" id="playerSelectScreen">
+            <div class="player-select">
+                <h2 style="color: #d4af37; margin-bottom: 20px;">Add Players</h2>
+                <div class="player-input">
+                    <input type="text" id="playerNameInput" placeholder="Enter player name...">
+                    <button onclick="addPlayer()">Add</button>
+                </div>
+                <div class="players-list" id="playersList"></div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn-primary" onclick="startGame()" style="padding: 15px 40px; font-size: 1.1em;">Start Game</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="game-screen" id="quizScreen">
+            <div class="current-player">
+                Player: <span class="name" id="currentPlayerName"></span> | Level <span id="currentLevel">1</span>
+            </div>
+            <div class="question-container">
+                <div class="level" id="levelDisplay"></div>
+                <div class="question" id="questionText"></div>
+                <div class="answers" id="answersContainer"></div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="game-screen" id="resultsScreen">
+            <div class="result-screen">
+                <div class="result-title" id="resultTitle"></div>
+                <div class="result-prize" id="resultPrize"></div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="nextPlayer()">Next Player</button>
+                    <button class="btn-secondary" onclick="backToHome()">Back to Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const QUESTIONS = [
+            {
+                level: 1,
+                prize: "$100",
+                question: "Which of these is NOT a form of transportation?",
+                answers: [
+                    { text: "Train", correct: false },
+                    { text: "Hammock", correct: true },
+                    { text: "Airplane", correct: false },
+                    { text: "Bicycle", correct: false }
+                ]
+            },
+            {
+                level: 2,
+                prize: "$200",
+                question: "What do you call a vehicle that travels on rails?",
+                answers: [
+                    { text: "Automobile", correct: false },
+                    { text: "Locomotive", correct: true },
+                    { text: "Vessel", correct: false },
+                    { text: "Carriage", correct: false }
+                ]
+            },
+            {
+                level: 3,
+                prize: "$500",
+                question: "Which inventor is credited with developing the steam locomotive?",
+                answers: [
+                    { text: "George Stephenson", correct: true },
+                    { text: "Thomas Edison", correct: false },
+                    { text: "James Watt", correct: false },
+                    { text: "Nikola Tesla", correct: false }
+                ]
+            },
+            {
+                level: 4,
+                prize: "$1,000",
+                question: "In what year did the first airplane fly?",
+                answers: [
+                    { text: "1895", correct: false },
+                    { text: "1903", correct: true },
+                    { text: "1910", correct: false },
+                    { text: "1920", correct: false }
+                ]
+            },
+            {
+                level: 5,
+                prize: "$2,000",
+                question: "Which automobile company was founded first?",
+                answers: [
+                    { text: "Ford", correct: false },
+                    { text: "Daimler", correct: true },
+                    { text: "General Motors", correct: false },
+                    { text: "Toyota", correct: false }
+                ]
+            },
+            {
+                level: 6,
+                prize: "$4,000",
+                question: "What type of ship uses steam power to move through water?",
+                answers: [
+                    { text: "Sailboat", correct: false },
+                    { text: "Steamship", correct: true },
+                    { text: "Rowboat", correct: false },
+                    { text: "Tugboat", correct: false }
+                ]
+            },
+            {
+                level: 7,
+                prize: "$8,000",
+                question: "Which mode of transportation was dominant during the Industrial Revolution?",
+                answers: [
+                    { text: "Aviation", correct: false },
+                    { text: "Rail Transport", correct: true },
+                    { text: "Automobiles", correct: false },
+                    { text: "Motorcycles", correct: false }
+                ]
+            },
+            {
+                level: 8,
+                prize: "$16,000",
+                question: "What powered most industrial-era machines and vehicles?",
+                answers: [
+                    { text: "Electricity", correct: false },
+                    { text: "Steam", correct: true },
+                    { text: "Gasoline", correct: false },
+                    { text: "Coal", correct: false }
+                ]
+            },
+            {
+                level: 9,
+                prize: "$32,000",
+                question: "Which country built the first intercontinental railroad?",
+                answers: [
+                    { text: "United States", correct: true },
+                    { text: "United Kingdom", correct: false },
+                    { text: "France", correct: false },
+                    { text: "Germany", correct: false }
+                ]
+            },
+            {
+                level: 10,
+                prize: "$64,000",
+                question: "What is the name of the first commercially successful steamboat, launched in 1807?",
+                answers: [
+                    { text: "The Clermont", correct: true },
+                    { text: "The Victory", correct: false },
+                    { text: "The Endeavour", correct: false },
+                    { text: "The Discovery", correct: false }
+                ]
+            },
+            {
+                level: 11,
+                prize: "$128,000",
+                question: "Which automobile manufacturer produced the Model T?",
+                answers: [
+                    { text: "Chrysler", correct: false },
+                    { text: "Ford", correct: true },
+                    { text: "Studebaker", correct: false },
+                    { text: "Nash", correct: false }
+                ]
+            },
+            {
+                level: 12,
+                prize: "$256,000",
+                question: "In what year was the first gasoline-powered automobile successfully tested?",
+                answers: [
+                    { text: "1885", correct: true },
+                    { text: "1875", correct: false },
+                    { text: "1895", correct: false },
+                    { text: "1905", correct: false }
+                ]
+            },
+            {
+                level: 13,
+                prize: "$512,000",
+                question: "Which Wright brother made the longer first flight in 1903?",
+                answers: [
+                    { text: "Orville Wright", correct: false },
+                    { text: "Wilbur Wright", correct: true },
+                    { text: "Both flew equally", correct: false },
+                    { text: "Neither - they used a catapult", correct: false }
+                ]
+            },
+            {
+                level: 14,
+                prize: "$1,000,000",
+                question: "🎉 YOU'RE A MILLIONAIRE! 🎉 Which invention revolutionized transportation the most?",
+                answers: [
+                    { text: "The Steam Engine", correct: true },
+                    { text: "The Wheel", correct: false },
+                    { text: "The Compass", correct: false },
+                    { text: "The Telescope", correct: false }
+                ]
+            }
+        ];
+
+        const PRIZES = [
+            "$100", "$200", "$500", "$1,000", "$2,000", "$4,000", "$8,000",
+            "$16,000", "$32,000", "$64,000", "$128,000", "$256,000", "$512,000", "$1,000,000"
+        ];
+
+        let players = [];
+        let currentPlayerIndex = 0;
+        let currentLevel = 0;
+        let gameState = {};
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.game-screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function addPlayer() {
+            const input = document.getElementById('playerNameInput');
+            const name = input.value.trim();
+            if (name) {
+                players.push({ name, score: 0, level: 0 });
+                input.value = '';
+                renderPlayersList();
+            }
+        }
+
+        function renderPlayersList() {
+            const list = document.getElementById('playersList');
+            list.innerHTML = players.map((p, i) =>
+                `<button class="player-btn" onclick="selectPlayer(${i})">${p.name}</button>`
+            ).join('');
+        }
+
+        function selectPlayer(idx) {
+            // Just for display in this version
+        }
+
+        function startGame() {
+            if (players.length === 0) {
+                alert('Please add at least one player!');
+                return;
+            }
+            currentPlayerIndex = 0;
+            currentLevel = 0;
+            gameState = {};
+            players.forEach(p => p.level = 0);
+            playNextQuestion();
+        }
+
+        function playNextQuestion() {
+            const player = players[currentPlayerIndex];
+            if (player.level >= QUESTIONS.length) {
+                endGame();
+                return;
+            }
+
+            currentLevel = player.level + 1;
+            const q = QUESTIONS[player.level];
+
+            document.getElementById('currentPlayerName').textContent = player.name;
+            document.getElementById('currentLevel').textContent = currentLevel;
+            document.getElementById('levelDisplay').textContent = `Level ${currentLevel} - Prize: ${q.prize}`;
+            document.getElementById('questionText').textContent = q.question;
+
+            const answersHtml = q.answers.map((a, i) =>
+                `<button class="answer-btn" onclick="answerQuestion(${i})">${String.fromCharCode(65 + i)}. ${a.text}</button>`
+            ).join('');
+            document.getElementById('answersContainer').innerHTML = answersHtml;
+
+            showScreen('quizScreen');
+        }
+
+        function answerQuestion(idx) {
+            const player = players[currentPlayerIndex];
+            const q = QUESTIONS[player.level];
+            const isCorrect = q.answers[idx].correct;
+
+            const btns = document.querySelectorAll('.answer-btn');
+            btns.forEach((btn, i) => {
+                btn.disabled = true;
+                if (q.answers[i].correct) {
+                    btn.classList.add('correct');
+                } else if (i === idx && !isCorrect) {
+                    btn.classList.add('incorrect');
+                }
+            });
+
+            setTimeout(() => {
+                if (isCorrect) {
+                    player.level++;
+                    player.score = q.prize;
+                    if (player.level >= QUESTIONS.length) {
+                        showResult('🎉 CHAMPION! 🎉', 'You won $1,000,000!', true);
+                    } else {
+                        playNextQuestion();
+                    }
+                } else {
+                    showResult('Game Over', `You won: ${q.answers[idx].correct ? q.prize : (player.level > 0 ? QUESTIONS[player.level - 1].prize : '$0')}`);
+                }
+            }, 1500);
+        }
+
+        function showResult(title, prize, isMillionaire = false) {
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultPrize').innerHTML = isMillionaire ? `<span class="millionaire">${prize}</span>` : prize;
+
+            if (isMillionaire) {
+                createConfetti();
+            }
+
+            showScreen('resultsScreen');
+        }
+
+        function nextPlayer() {
+            currentPlayerIndex++;
+            if (currentPlayerIndex >= players.length) {
+                backToHome();
+            } else {
+                currentLevel = 0;
+                playNextQuestion();
+            }
+        }
+
+        function backToHome() {
+            players = [];
+            currentPlayerIndex = 0;
+            currentLevel = 0;
+            renderPlayersList();
+            showScreen('playerSelectScreen');
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.left = Math.random() * 100 + '%';
+                conf.style.delay = Math.random() * 0.5 + 's';
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 3500);
+            }
+        }
+
+        function initPrizeLadder() {
+            const ladder = document.getElementById('prizeLadder');
+            ladder.innerHTML = PRIZES.map((p, i) =>
+                `<div class="prize-item" id="prize-${i}">${i + 1}. ${p}</div>`
+            ).join('');
+        }
+
+        document.getElementById('playerNameInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addPlayer();
+        });
+
+        initPrizeLadder();
+    </script>
+</body>
+</html>

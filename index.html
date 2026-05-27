@@ -70,14 +70,7 @@
         }
 
         .prize-ladder {
-            position: absolute;
-            right: 20px;
-            top: 80px;
-            font-size: 0.75em;
-            color: #8b7355;
-            width: 160px;
-            text-align: right;
-            pointer-events: none;
+            display: none;
         }
 
         .prize-item {
@@ -366,172 +359,176 @@
     </div>
 
     <script>
-        const QUESTIONS = [
-            {
-                level: 1,
-                prize: "$100",
-                question: "Which of these is NOT a form of transportation?",
-                answers: [
-                    { text: "Train", correct: false },
-                    { text: "Hammock", correct: true },
-                    { text: "Airplane", correct: false },
-                    { text: "Bicycle", correct: false }
-                ]
-            },
-            {
-                level: 2,
-                prize: "$200",
-                question: "What do you call a vehicle that travels on rails?",
-                answers: [
-                    { text: "Automobile", correct: false },
-                    { text: "Locomotive", correct: true },
-                    { text: "Vessel", correct: false },
-                    { text: "Carriage", correct: false }
-                ]
-            },
-            {
-                level: 3,
-                prize: "$500",
-                question: "Which inventor is credited with developing the steam locomotive?",
-                answers: [
-                    { text: "George Stephenson", correct: true },
-                    { text: "Thomas Edison", correct: false },
-                    { text: "James Watt", correct: false },
-                    { text: "Nikola Tesla", correct: false }
-                ]
-            },
-            {
-                level: 4,
-                prize: "$1,000",
-                question: "In what year did the first airplane fly?",
-                answers: [
-                    { text: "1895", correct: false },
-                    { text: "1903", correct: true },
-                    { text: "1910", correct: false },
-                    { text: "1920", correct: false }
-                ]
-            },
-            {
-                level: 5,
-                prize: "$2,000",
-                question: "Which automobile company was founded first?",
-                answers: [
-                    { text: "Ford", correct: false },
-                    { text: "Daimler", correct: true },
-                    { text: "General Motors", correct: false },
-                    { text: "Toyota", correct: false }
-                ]
-            },
-            {
-                level: 6,
-                prize: "$4,000",
-                question: "What type of ship uses steam power to move through water?",
-                answers: [
-                    { text: "Sailboat", correct: false },
-                    { text: "Steamship", correct: true },
-                    { text: "Rowboat", correct: false },
-                    { text: "Tugboat", correct: false }
-                ]
-            },
-            {
-                level: 7,
-                prize: "$8,000",
-                question: "Which mode of transportation was dominant during the Industrial Revolution?",
-                answers: [
-                    { text: "Aviation", correct: false },
-                    { text: "Rail Transport", correct: true },
-                    { text: "Automobiles", correct: false },
-                    { text: "Motorcycles", correct: false }
-                ]
-            },
-            {
-                level: 8,
-                prize: "$16,000",
-                question: "What powered most industrial-era machines and vehicles?",
-                answers: [
-                    { text: "Electricity", correct: false },
-                    { text: "Steam", correct: true },
-                    { text: "Gasoline", correct: false },
-                    { text: "Coal", correct: false }
-                ]
-            },
-            {
-                level: 9,
-                prize: "$32,000",
-                question: "Which country built the first intercontinental railroad?",
-                answers: [
-                    { text: "United States", correct: true },
-                    { text: "United Kingdom", correct: false },
-                    { text: "France", correct: false },
-                    { text: "Germany", correct: false }
-                ]
-            },
-            {
-                level: 10,
-                prize: "$64,000",
-                question: "What is the name of the first commercially successful steamboat, launched in 1807?",
-                answers: [
-                    { text: "The Clermont", correct: true },
-                    { text: "The Victory", correct: false },
-                    { text: "The Endeavour", correct: false },
-                    { text: "The Discovery", correct: false }
-                ]
-            },
-            {
-                level: 11,
-                prize: "$128,000",
-                question: "Which automobile manufacturer produced the Model T?",
-                answers: [
-                    { text: "Chrysler", correct: false },
-                    { text: "Ford", correct: true },
-                    { text: "Studebaker", correct: false },
-                    { text: "Nash", correct: false }
-                ]
-            },
-            {
-                level: 12,
-                prize: "$256,000",
-                question: "In what year was the first gasoline-powered automobile successfully tested?",
-                answers: [
-                    { text: "1885", correct: true },
-                    { text: "1875", correct: false },
-                    { text: "1895", correct: false },
-                    { text: "1905", correct: false }
-                ]
-            },
-            {
-                level: 13,
-                prize: "$512,000",
-                question: "Which Wright brother made the longer first flight in 1903?",
-                answers: [
-                    { text: "Orville Wright", correct: false },
-                    { text: "Wilbur Wright", correct: true },
-                    { text: "Both flew equally", correct: false },
-                    { text: "Neither - they used a catapult", correct: false }
-                ]
-            },
-            {
-                level: 14,
-                prize: "$1,000,000",
-                question: "🎉 YOU'RE A MILLIONAIRE! 🎉 Which invention revolutionized transportation the most?",
-                answers: [
-                    { text: "The Steam Engine", correct: true },
-                    { text: "The Wheel", correct: false },
-                    { text: "The Compass", correct: false },
-                    { text: "The Telescope", correct: false }
-                ]
-            }
+        const QUESTION_BANK = [
+            { q: "Which of these is NOT a form of transportation?", a: ["Train", "Hammock", "Airplane", "Bicycle"], c: 1 },
+            { q: "What do you call a vehicle that travels on rails?", a: ["Automobile", "Locomotive", "Vessel", "Carriage"], c: 1 },
+            { q: "Which inventor is credited with developing the steam locomotive?", a: ["George Stephenson", "Thomas Edison", "James Watt", "Nikola Tesla"], c: 0 },
+            { q: "In what year did the first airplane fly?", a: ["1895", "1903", "1910", "1920"], c: 1 },
+            { q: "Which automobile company was founded first?", a: ["Ford", "Daimler", "General Motors", "Toyota"], c: 1 },
+            { q: "What type of ship uses steam power?", a: ["Sailboat", "Steamship", "Rowboat", "Tugboat"], c: 1 },
+            { q: "Which mode of transportation was dominant during the Industrial Revolution?", a: ["Aviation", "Rail Transport", "Automobiles", "Motorcycles"], c: 1 },
+            { q: "What powered most industrial-era machines?", a: ["Electricity", "Steam", "Gasoline", "Coal"], c: 1 },
+            { q: "Which country built the first intercontinental railroad?", a: ["United States", "United Kingdom", "France", "Germany"], c: 0 },
+            { q: "What is the name of the first commercially successful steamboat?", a: ["The Clermont", "The Victory", "The Endeavour", "The Discovery"], c: 0 },
+            { q: "Which company produced the Model T?", a: ["Chrysler", "Ford", "Studebaker", "Nash"], c: 1 },
+            { q: "In what year was the first gasoline-powered automobile tested?", a: ["1885", "1875", "1895", "1905"], c: 0 },
+            { q: "How many wheels does a bicycle have?", a: ["1", "2", "3", "4"], c: 1 },
+            { q: "What do you call a train that carries passengers?", a: ["Freight train", "Passenger train", "Cargo train", "Tank train"], c: 1 },
+            { q: "Which brother invented the airplane?", a: ["Wright", "Bell", "Edison", "Tesla"], c: 0 },
+            { q: "What fuel do most cars use?", a: ["Coal", "Steam", "Gasoline", "Wood"], c: 2 },
+            { q: "What is the pilot of a ship called?", a: ["Engineer", "Captain", "Conductor", "Driver"], c: 1 },
+            { q: "Which vehicle has tracks instead of wheels?", a: ["Car", "Tank", "Bus", "Truck"], c: 1 },
+            { q: "What do you call the driver of a train?", a: ["Pilot", "Engineer", "Conductor", "Captain"], c: 1 },
+            { q: "How many engines does a bicycle have?", a: ["0", "1", "2", "4"], c: 0 },
+            { q: "What type of transportation is a submarine?", a: ["Land", "Sea", "Air", "Space"], c: 1 },
+            { q: "Which of these is fastest?", a: ["Car", "Train", "Airplane", "Bicycle"], c: 2 },
+            { q: "What is a hot air balloon?", a: ["A flying machine using gas", "A flying machine using heat", "A flying machine using electricity", "A flying machine using steam"], c: 1 },
+            { q: "What year was the bicycle invented?", a: ["1700s", "1800s", "1900s", "2000s"], c: 1 },
+            { q: "What do you call a small car?", a: ["Sedan", "Coupe", "Compact", "Van"], c: 2 },
+            { q: "How many wheels does a motorcycle have?", a: ["1", "2", "3", "4"], c: 1 },
+            { q: "What is a bus used for?", a: ["Carrying cargo", "Carrying passengers", "Racing", "Hauling"], c: 1 },
+            { q: "Which fuel powered early trains?", a: ["Diesel", "Steam", "Gasoline", "Electricity"], c: 1 },
+            { q: "What is the front of a ship called?", a: ["Stern", "Bow", "Hull", "Deck"], c: 1 },
+            { q: "What is a caboose?", a: ["A type of car", "A type of train car", "A type of airplane", "A type of boat"], c: 1 },
+            { q: "What do you call the wheels on a train?", a: ["Tires", "Spokes", "Casters", "Wheels"], c: 3 },
+            { q: "Which is a type of train?", a: ["Monorail", "Airplane", "Steamship", "Bicycle"], c: 0 },
+            { q: "What is a trolley?", a: ["A shopping cart", "A streetcar", "A train car", "A wagon"], c: 1 },
+            { q: "What fuel do airplanes use?", a: ["Diesel", "Jet fuel", "Gasoline", "Coal"], c: 1 },
+            { q: "What is the tail of an airplane for?", a: ["Decoration", "Storage", "Balance and steering", "Speed"], c: 2 },
+            { q: "Which has the most wheels?", a: ["Car", "Bicycle", "Motorcycle", "Truck"], c: 3 },
+            { q: "What is a gondola?", a: ["A type of car", "A type of boat in Venice", "A type of train", "A type of airplane"], c: 1 },
+            { q: "What do you call a double-decker bus?", a: ["Express bus", "Two-level bus", "Double bus", "Mega bus"], c: 1 },
+            { q: "What is a jet engine?", a: ["Steam engine", "Gasoline engine", "A powerful engine that shoots hot gas", "Electric engine"], c: 2 },
+            { q: "What is a propeller used for?", a: ["Decoration", "Pushing air or water", "Braking", "Steering"], c: 1 },
+            { q: "What is a cargo ship?", a: ["A ship for passengers", "A ship for carrying goods", "A military ship", "A fishing ship"], c: 1 },
+            { q: "What does 'first class' mean on a train?", a: ["The fastest train", "The most expensive seats", "The front cars", "The back cars"], c: 1 },
+            { q: "What is a ferry?", a: ["A fish market", "A boat that carries passengers", "A fast train", "An airplane"], c: 1 },
+            { q: "What is a tanker truck?", a: ["A truck with a tank to carry liquids", "A large truck", "An armored truck", "A delivery truck"], c: 0 },
+            { q: "What do we call a road for cars?", a: ["Track", "Route", "Highway", "All of the above"], c: 3 },
+            { q: "What is an airport used for?", a: ["Trains", "Ships", "Airplanes", "Cars"], c: 2 },
+            { q: "What is a railway station?", a: ["A place for ships", "A place for planes", "A place for trains", "A place for cars"], c: 2 },
+            { q: "What is a harbor?", a: ["A place for trains", "A place for ships", "A place for planes", "A place for cars"], c: 1 },
+            { q: "What is a runway?", a: ["A road", "A track for trains", "A strip for airplanes", "A waterway"], c: 2 },
+            { q: "What is an anchor?", a: ["A steering wheel", "A device to hold a ship in place", "A sail", "An engine"], c: 1 },
+            { q: "What is a sail?", a: ["A passenger", "A cloth that catches wind", "A rudder", "An anchor"], c: 1 },
+            { q: "What is a wheel used for?", a: ["Steering only", "Rolling and moving", "Braking only", "Decoration"], c: 1 },
+            { q: "What is a steering wheel?", a: ["A control for direction", "A speed control", "A brake", "A window"], c: 0 },
+            { q: "What is a brake?", a: ["A steering device", "Something to stop movement", "A seat", "A light"], c: 1 },
+            { q: "What is a headlight?", a: ["A steering device", "A brake", "A light for seeing ahead", "An engine part"], c: 2 },
+            { q: "What is a horn on a vehicle?", a: ["A steering device", "A way to make noise", "A brake", "A window"], c: 1 },
+            { q: "What is a speedometer?", a: ["Shows direction", "Shows fuel", "Shows speed", "Shows altitude"], c: 2 },
+            { q: "What is a seatbelt used for?", a: ["Comfort", "Safety", "Decoration", "Steering"], c: 1 },
+            { q: "What is an engine?", a: ["A steering system", "Something that makes power", "A brake", "A window"], c: 1 },
+            { q: "What is a transmission?", a: ["A steering device", "Something that sends power to wheels", "A brake", "A light"], c: 1 },
+            { q: "What is a fuel tank?", a: ["A steering device", "A place to store fuel", "A brake", "A window"], c: 1 },
+            { q: "What is a battery in a car used for?", a: ["Steering", "Powering electrical parts", "Braking", "Acceleration"], c: 1 },
+            { q: "What is a radiator?", a: ["Heats the car", "Cools the engine", "Steers the car", "Brakes the car"], c: 1 },
+            { q: "What is a spark plug?", a: ["A brake part", "Ignites fuel in engine", "A steering part", "A light"], c: 1 },
+            { q: "What is a tire?", a: ["A seat", "A steering wheel", "A rubber wheel covering", "An engine"], c: 2 },
+            { q: "What is a suspension?", a: ["A brake system", "A system that absorbs bumps", "A steering system", "An engine part"], c: 1 },
+            { q: "What are gears?", a: ["Steering wheels", "Power control systems", "Brakes", "Lights"], c: 1 },
+            { q: "What is cruise control?", a: ["Speed control", "Steering control", "Brake control", "Light control"], c: 0 },
+            { q: "What is antilock braking?", a: ["Faster braking", "Brakes that prevent skidding", "Weaker braking", "No brakes"], c: 1 },
+            { q: "What is a diesel engine?", a: ["Runs on water", "Runs on diesel fuel", "Runs on electricity", "Runs on coal"], c: 1 },
+            { q: "What is a hybrid vehicle?", a: ["Uses one fuel type", "Uses two fuel sources", "Uses solar power", "Uses wind power"], c: 1 },
+            { q: "What is an electric vehicle?", a: ["Runs on gasoline", "Runs on batteries", "Runs on steam", "Runs on coal"], c: 1 },
+            { q: "What is a combustion engine?", a: ["Burns fuel for power", "Uses batteries", "Uses solar power", "Uses wind power"], c: 0 },
+            { q: "What is a valve in an engine?", a: ["Ignites fuel", "Controls fuel flow", "Steers the car", "Brakes the car"], c: 1 },
+            { q: "What is a piston?", a: ["Steers the car", "Moves up and down to create power", "Brakes the car", "Lights the car"], c: 1 },
+            { q: "What is a cylinder?", a: ["A fuel tank", "A part where pistons move", "A steering part", "A brake part"], c: 1 },
+            { q: "What is a crankshaft?", a: ["Steers the car", "Converts piston motion to rotation", "Brakes the car", "Lights the car"], c: 1 },
+            { q: "What is a carburetor?", a: ["Steers the car", "Mixes fuel and air", "Brakes the car", "Lights the car"], c: 1 },
+            { q: "What is an alternator?", a: ["Steers the car", "Makes electricity", "Brakes the car", "Cleans air"], c: 1 },
+            { q: "What is a catalytic converter?", a: ["Makes the car go faster", "Cleans exhaust", "Steers the car", "Brakes the car"], c: 1 },
+            { q: "What is a muffler?", a: ["Makes the car go faster", "Reduces engine noise", "Steers the car", "Brakes the car"], c: 1 },
+            { q: "What is an exhaust system?", a: ["Brings in fresh air", "Removes waste gases", "Steers the car", "Brakes the car"], c: 1 },
+            { q: "What is an air filter?", a: ["Filters fuel", "Filters exhaust", "Cleans air going to engine", "Lights the car"], c: 2 },
+            { q: "What is oil in a car for?", a: ["Fuel", "Lubrication", "Cooling", "Braking"], c: 1 },
+            { q: "What is a coolant?", a: ["A fuel type", "Lubricates engine", "Cools the engine", "Powers the engine"], c: 2 },
+            { q: "What is a thermostat?", a: ["Temperature gauge", "Controls engine temperature", "Steers the car", "Brakes the car"], c: 1 },
+            { q: "What is a differential?", a: ["Makes wheels spin at different speeds", "Steers the car", "Brakes the car", "Lights the car"], c: 0 },
+            { q: "What is a torque converter?", a: ["Steers the car", "Transfers power smoothly", "Brakes the car", "Lights the car"], c: 1 },
+            { q: "What is a gear ratio?", a: ["Speed measurement", "Power distribution between gears", "Steering angle", "Brake strength"], c: 1 },
+            { q: "What is a clutch?", a: ["Steers the car", "Engages/disengages engine from wheels", "Brakes the car", "Lights the car"], c: 1 },
+            { q: "What is a drive shaft?", a: ["Steers the car", "Transfers power to wheels", "Brakes the car", "Lights the car"], c: 1 },
+            { q: "What is an axle?", a: ["Steers the car", "Rod that wheels attach to", "Brakes the car", "Lights the car"], c: 1 },
+            { q: "What is a suspension spring?", a: ["Steers the car", "Absorbs bumps", "Brakes the car", "Lights the car"], c: 1 },
+            { q: "What is a shock absorber?", a: ["Steers the car", "Dampens bouncing", "Brakes the car", "Lights the car"], c: 1 },
+            { q: "What is wheel alignment?", a: ["Making wheels level", "Making wheels point straight", "Making wheels spin", "Making wheels brake"], c: 1 },
+            { q: "What is a wheel balance?", a: ["Making wheels equal weight", "Making wheels spin smoothly", "Making wheels brake", "Making wheels steer"], c: 1 },
+            { q: "What is tire pressure?", a: ["Air inside tires", "Tire hardness", "Tire temperature", "Tire weight"], c: 0 },
+            { q: "What is tire tread?", a: ["Tire color", "Grooves on tire surface", "Tire size", "Tire weight"], c: 1 },
+            { q: "What is a blowout?", a: ["Tire slowly leaking", "Tire suddenly bursting", "Tire overheating", "Tire wearing out"], c: 1 },
+            { q: "What is a flat tire?", a: ["Tire with no air", "Tire that's round", "Tire that's square", "Tire that's new"], c: 0 },
+            { q: "What is a spare tire?", a: ["Extra tire for replacement", "The front tire", "The back tire", "A small tire"], c: 0 },
+            { q: "What is a tire gauge?", a: ["Measures temperature", "Measures pressure", "Measures weight", "Measures speed"], c: 1 },
+            { q: "What is wheel rotation?", a: ["Spinning wheels fast", "Moving tires to different positions", "Cleaning wheels", "Painting wheels"], c: 1 },
+            { q: "What is an alignment shop?", a: ["Where they fix doors", "Where they fix brakes", "Where they adjust wheel angles", "Where they paint cars"], c: 2 },
+            { q: "What is a car jack?", a: ["A tool for starting cars", "A tool for lifting cars", "A tool for cleaning cars", "A tool for painting cars"], c: 1 },
+            { q: "What is a lug nut?", a: ["A food item", "A small car part", "A fastener for wheels", "An engine part"], c: 2 },
+            { q: "What is an O-ring?", a: ["A seal to prevent leaks", "A steering ring", "A brake ring", "A light ring"], c: 0 },
+            { q: "What is a hose?", a: ["A pipe for water", "A flexible tube in engine", "A decoration", "A seat cover"], c: 1 },
+            { q: "What is a gasket?", a: ["A seal between parts", "A steering part", "A brake part", "A light"], c: 0 },
+            { q: "What is a bolt?", a: ["Lightning", "A fastener", "A wheel", "An engine"], c: 1 },
+            { q: "What is a nut?", a: ["A food item", "A fastener", "An engine part", "A brake"], c: 1 },
+            { q: "What is a washer?", a: ["A machine for clothes", "A flat fastening part", "A brake part", "A light"], c: 1 },
+            { q: "What is corrosion?", a: ["Rust and decay", "Car speed", "Brake power", "Light brightness"], c: 0 },
+            { q: "What is scale?", a: ["Fish covering", "Mineral buildup", "Car speed", "Paint coating"], c: 1 },
+            { q: "What is a polish?", a: ["Language", "Cleaner that shines surfaces", "Engine oil", "Brake fluid"], c: 1 },
+            { q: "What is a wax?", a: ["Substance for candles", "Protective coating", "Engine oil", "Brake fluid"], c: 1 },
+            { q: "What is a wash?", a: ["Water for cleaning", "Engine maintenance", "Brake service", "Tire rotation"], c: 0 },
+            { q: "What is detailing?", a: ["Writing details", "Deep cleaning and restoration", "Quick wash", "Paint job"], c: 1 },
+            { q: "What is undercoating?", a: ["Under a coat", "Protective coating on underside", "Paint job", "Wax job"], c: 1 },
+            { q: "What is rustproofing?", a: ["Waterproofing", "Making engine louder", "Preventing rust", "Painting"], c: 2 },
+            { q: "What is a recall?", a: ["Remembering", "Manufacturer fixing safety issues", "Selling cars", "Painting cars"], c: 1 },
+            { q: "What is a warranty?", a: ["Something to wait for", "Guarantee against defects", "A type of paint", "A type of brake"], c: 1 },
+            { q: "What is regular maintenance?", a: ["Rare service", "Scheduled upkeep", "Emergency repair", "Painting"], c: 1 },
+            { q: "What is preventative maintenance?", a: ["Fixing after problems", "Service to prevent problems", "Emergency repair", "Painting"], c: 1 },
+            { q: "What is a tune-up?", a: ["Tuning music", "Adjusting engine for performance", "Painting", "Washing"], c: 1 },
+            { q: "What is an inspection?", a: ["Painting", "Looking over vehicle for problems", "Washing", "Waxing"], c: 1 },
+            { q: "What is a diagnostic?", a: ["Medicine", "Testing to find problems", "Painting", "Washing"], c: 1 },
+            { q: "What is a code reader?", a: ["Book about cars", "Tool that reads error codes", "Painting tool", "Washing tool"], c: 1 },
+            { q: "What is an OBD-II scanner?", a: ["Tool that reads computer codes", "Washing tool", "Painting tool", "Waxing tool"], c: 0 },
+            { q: "What is horsepower?", a: ["Power of horses", "Measure of engine power", "Speed measurement", "Brake strength"], c: 1 },
+            { q: "What is torque?", a: ["Twisting force", "Speed measurement", "Brake strength", "Fuel measurement"], c: 0 },
+            { q: "What is acceleration?", a: ["Slowing down", "Speeding up", "Turning", "Braking"], c: 1 },
+            { q: "What is deceleration?", a: ["Speeding up", "Slowing down", "Turning", "Parked"], c: 1 },
+            { q: "What is MPG?", a: ["Miles per gallon", "Metric per gallon", "Motion per gauge", "Maximum per gallon"], c: 0 },
+            { q: "What is fuel economy?", a: ["Cost of fuel", "How far you go per gallon", "Fuel tank size", "Engine size"], c: 1 },
+            { q: "What is emissions?", a: ["Radio signals", "Gases from exhaust", "Car colors", "Sound from engine"], c: 1 },
+            { q: "What is smog?", a: ["Smooth fog", "Air pollution from vehicles", "Car paint", "Engine oil"], c: 1 },
+            { q: "What is a catalytic converter?", a: ["Makes car faster", "Cleans emissions", "Improves MPG", "Makes engine quieter"], c: 1 },
+            { q: "What is an emission test?", a: ["Speed test", "Checking emissions levels", "Brake test", "Light test"], c: 1 },
+            { q: "What is octane rating?", a: ["Fuel quality measure", "Engine size", "Horsepower", "Speed"], c: 0 },
+            { q: "What is premium fuel?", a: ["Cheap fuel", "Higher octane fuel", "Diesel fuel", "Regular fuel"], c: 1 },
+            { q: "What is a caravan?", a: ["A parade", "A group traveling together", "A type of car", "A type of truck"], c: 1 },
+            { q: "What is a convoy?", a: ["A ship", "Group of vehicles traveling together", "Type of train", "Type of plane"], c: 1 },
+            { q: "What is a commute?", a: ["Sharing rides", "Regular travel to work", "Long distance travel", "Vacation travel"], c: 1 },
+            { q: "What is carpooling?", a: ["Painting cars", "Sharing a ride", "Racing cars", "Washing cars"], c: 1 },
+            { q: "What is public transportation?", a: ["Private cars", "Shared transit for the public", "Airplanes only", "Ships only"], c: 1 },
+            { q: "What is mass transit?", a: ["Single car", "Large capacity public transportation", "Private transportation", "Military vehicles"], c: 1 },
+            { q: "What is a subway?", a: ["Underground restaurant", "Underground railway system", "Elevated train", "Bus system"], c: 1 },
+            { q: "What is a monorail?", a: ["Train with 2 rails", "Train with 1 rail", "Train with 3 rails", "Train with 4 rails"], c: 1 },
+            { q: "What is a cable car?", a: ["Moved by cables", "Regular car", "Electric car", "Steam car"], c: 0 },
+            { q: "What is a light rail?", a: ["Heavy train", "Lightweight urban train", "Airplane type", "Bus type"], c: 1 },
+            { q: "What is a tram?", a: ["Trap device", "Streetcar", "Airplane", "Boat"], c: 1 },
+            { q: "What is a gondola lift?", a: ["Hanging cabin transport", "Boat type", "Car type", "Airplane type"], c: 0 },
+            { q: "What is a chairlift?", a: ["Sitting furniture", "Cable-lifted seating for mountain access", "Elevator type", "Escalator type"], c: 1 },
+            { q: "What is a funicular?", a: ["Funny object", "Cable railway up inclines", "Airplane type", "Boat type"], c: 1 },
+            { q: "What is an escalator?", a: ["Escape route", "Moving stairs", "Elevator", "Slide"], c: 1 },
+            { q: "What is an elevator?", a: ["High place", "Vertical transport system", "Stairs", "Slide"], c: 1 },
+            { q: "What is a slide?", a: ["Water sport", "Downward slide structure", "Escalator", "Elevator"], c: 1 },
+            { q: "What is a ramp?", a: ["On the go", "Sloped surface for access", "Stairs", "Elevator"], c: 1 }
         ];
 
-        const PRIZES = [
-            "$100", "$200", "$500", "$1,000", "$2,000", "$4,000", "$8,000",
-            "$16,000", "$32,000", "$64,000", "$128,000", "$256,000", "$512,000", "$1,000,000"
-        ];
+        const PRIZES = ["$100", "$200", "$400", "$800", "$1,600", "$3,200", "$6,400", "$12,800", "$25,600", "$51,200"];
+        const LOCK_IN_POSITIONS = [2, 5, 8];
 
         let players = [];
         let currentPlayerIndex = 0;
-        let currentLevel = 0;
-        let gameState = {};
+        let currentQuestionIndex = 0;
+        let currentQuestions = [];
+        let lockedInAmount = 0;
 
         function showScreen(screenId) {
             document.querySelectorAll('.game-screen').forEach(s => s.classList.remove('active'));
@@ -559,35 +556,53 @@
             // Just for display in this version
         }
 
+        function getRandomQuestions(count = 10) {
+            let shuffled = [...QUESTION_BANK].sort(() => Math.random() - 0.5);
+            return shuffled.slice(0, count).map((q, i) => ({
+                ...q,
+                index: i
+            }));
+        }
+
         function startGame() {
             if (players.length === 0) {
                 alert('Please add at least one player!');
                 return;
             }
             currentPlayerIndex = 0;
-            currentLevel = 0;
-            gameState = {};
-            players.forEach(p => p.level = 0);
+            playRound();
+        }
+
+        function playRound() {
+            const player = players[currentPlayerIndex];
+            currentQuestions = getRandomQuestions(10);
+            currentQuestionIndex = 0;
+            lockedInAmount = 0;
             playNextQuestion();
         }
 
         function playNextQuestion() {
             const player = players[currentPlayerIndex];
-            if (player.level >= QUESTIONS.length) {
-                endGame();
+            if (currentQuestionIndex >= currentQuestions.length) {
+                showResult('🎉 PERFECT ROUND! 🎉', PRIZES[9], true);
                 return;
             }
 
-            currentLevel = player.level + 1;
-            const q = QUESTIONS[player.level];
+            const q = currentQuestions[currentQuestionIndex];
+            const questionNum = currentQuestionIndex + 1;
 
             document.getElementById('currentPlayerName').textContent = player.name;
-            document.getElementById('currentLevel').textContent = currentLevel;
-            document.getElementById('levelDisplay').textContent = `Level ${currentLevel} - Prize: ${q.prize}`;
-            document.getElementById('questionText').textContent = q.question;
+            document.getElementById('currentLevel').textContent = questionNum;
 
-            const answersHtml = q.answers.map((a, i) =>
-                `<button class="answer-btn" onclick="answerQuestion(${i})">${String.fromCharCode(65 + i)}. ${a.text}</button>`
+            let levelText = `Question ${questionNum}/10 - Prize: ${PRIZES[currentQuestionIndex]}`;
+            if (LOCK_IN_POSITIONS.includes(currentQuestionIndex)) {
+                levelText += ` 🔒 LOCK IN`;
+            }
+            document.getElementById('levelDisplay').textContent = levelText;
+            document.getElementById('questionText').textContent = q.q;
+
+            const answersHtml = q.a.map((text, i) =>
+                `<button class="answer-btn" onclick="answerQuestion(${i})">${String.fromCharCode(65 + i)}. ${text}</button>`
             ).join('');
             document.getElementById('answersContainer').innerHTML = answersHtml;
 
@@ -595,14 +610,13 @@
         }
 
         function answerQuestion(idx) {
-            const player = players[currentPlayerIndex];
-            const q = QUESTIONS[player.level];
-            const isCorrect = q.answers[idx].correct;
+            const q = currentQuestions[currentQuestionIndex];
+            const isCorrect = idx === q.c;
 
             const btns = document.querySelectorAll('.answer-btn');
             btns.forEach((btn, i) => {
                 btn.disabled = true;
-                if (q.answers[i].correct) {
+                if (i === q.c) {
                     btn.classList.add('correct');
                 } else if (i === idx && !isCorrect) {
                     btn.classList.add('incorrect');
@@ -611,15 +625,15 @@
 
             setTimeout(() => {
                 if (isCorrect) {
-                    player.level++;
-                    player.score = q.prize;
-                    if (player.level >= QUESTIONS.length) {
-                        showResult('🎉 CHAMPION! 🎉', 'You won $1,000,000!', true);
-                    } else {
-                        playNextQuestion();
+                    const isLockIn = LOCK_IN_POSITIONS.includes(currentQuestionIndex);
+                    if (isLockIn) {
+                        lockedInAmount = PRIZES[currentQuestionIndex];
                     }
+                    currentQuestionIndex++;
+                    playNextQuestion();
                 } else {
-                    showResult('Game Over', `You won: ${q.answers[idx].correct ? q.prize : (player.level > 0 ? QUESTIONS[player.level - 1].prize : '$0')}`);
+                    const earnedAmount = lockedInAmount || '$0';
+                    showResult('Game Over', `You won: ${earnedAmount}`);
                 }
             }, 1500);
         }
@@ -640,8 +654,7 @@
             if (currentPlayerIndex >= players.length) {
                 backToHome();
             } else {
-                currentLevel = 0;
-                playNextQuestion();
+                playRound();
             }
         }
 
@@ -674,8 +687,6 @@
         document.getElementById('playerNameInput').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') addPlayer();
         });
-
-        initPrizeLadder();
     </script>
 </body>
 </html>
